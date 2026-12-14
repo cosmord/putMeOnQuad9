@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+
+<html id="top" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<meta content="#262626" name="theme-color"/>
+<meta content="no-referrer" name="referrer"/>
+<title>putMeOnQuad9 — DNS cifrado con Quad9 para Windows en un comando</title>
+<meta content="Script de PowerShell que configura Quad9 Secure + ECS con DNS over HTTPS en los adaptadores activos de Windows. Un comando, sin instaladores ni telemetría." name="description"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23262626'/%3E%3Ctext x='16' y='23' font-family='Arial,Helvetica,sans-serif' font-size='20' font-weight='800' text-anchor='middle' fill='%23e6257f'%3E9%3C/text%3E%3C/svg%3E" rel="icon"/>
+<style id="tailwind-compiled">/* Tailwind CSS v4.1.10 | MIT */
+/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+@layer properties;
+:root, :host {
+  --font-sans: system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono: ui-monospace,Consolas,monospace;
+  --color-white: #fff;
+  --spacing: 0.25rem;
+  --container-6xl: 72rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --font-weight-semibold: 600;
+  --font-weight-extrabold: 800;
+  --tracking-tight: -0.025em;
+  --tracking-wide: 0.025em;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-relaxed: 1.625;
+  --blur-sm: 8px;
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+  --color-ink-950: #181818;
+  --color-ink-900: #1e1e1e;
+  --color-ink-800: #262626;
+  --color-ink-700: #303030;
+  --color-q9: #e6257f;
+  --color-q9-bright: #f24b95;
+  --color-q9-light: #ff6fae;
+  --color-q9-soft: #f29abf;
+  --color-q9-deep: #b0155c;
+  --color-q9-deep-hover: #c91b6c;
+  --color-ok: #62ce79;
+  --tracking-tightest: -0.035em;
+}
+*, ::after, ::before, ::backdrop, ::file-selector-button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+html, :host {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+  font-feature-settings: var(--default-font-feature-settings, normal);
+  font-variation-settings: var(--default-font-variation-settings, normal);
+  -webkit-tap-highlight-color: transparent;
+}
+hr {
+  height: 0;
+  color: inherit;
+  border-top-width: 1px;
+}
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+a {
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+b, strong {
+  font-weight: bolder;
+}
+code, kbd, samp, pre {
+  font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+  font-feature-settings: var(--default-mono-font-feature-settings, normal);
+  font-variation-settings: var(--default-mono-font-variation-settings, normal);
+  font-size: 1em;
+}
+small {
+  font-size: 80%;
+}
+sub, sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sub {
+  bottom: -0.25em;
+}
+sup {
+  top: -0.5em;
+}
+table {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+:-moz-focusring {
+  outline: auto;
+}
+progress {
+  vertical-align: baseline;
+}
+summary {
+  display: list-item;
+}
+ol, ul, menu {
+  list-style: none;
+}
+img, svg, video, canvas, audio, iframe, embed, object {
+  display: block;
+  vertical-align: middle;
+}
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+button, input, select, optgroup, textarea, ::file-selector-button {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 0;
+  background-color: transparent;
+  opacity: 1;
+}
+:where(select:is([multiple], [size])) optgroup {
+  font-weight: bolder;
+}
+:where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+::file-selector-button {
+  margin-inline-end: 4px;
+}
+::placeholder {
+  opacity: 1;
+}
+@supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+  ::placeholder {
+    color: currentcolor;
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, currentcolor 50%, transparent);
+    }
+  }
+}
+textarea {
+  resize: vertical;
+}
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+::-webkit-date-and-time-value {
+  min-height: 1lh;
+  text-align: inherit;
+}
+::-webkit-datetime-edit {
+  display: inline-flex;
+}
+::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+  padding-block: 0;
+}
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+  appearance: button;
+}
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+  height: auto;
+}
+[hidden]:where(:not([hidden='until-found'])) {
+  display: none !important;
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.sticky {
+  position: sticky;
+}
+.inset-0 {
+  inset: calc(var(--spacing) * 0);
+}
+.top-0 {
+  top: calc(var(--spacing) * 0);
+}
+.isolate {
+  isolation: isolate;
+}
+.z-10 {
+  z-index: 10;
+}
+.z-50 {
+  z-index: 50;
+}
+.z-\[1\] {
+  z-index: 1;
+}
+.order-1 {
+  order: 1;
+}
+.order-2 {
+  order: 2;
+}
+.order-3 {
+  order: 3;
+}
+.mx-auto {
+  margin-inline: auto;
+}
+.mt-0\.5 {
+  margin-top: calc(var(--spacing) * 0.5);
+}
+.mt-1 {
+  margin-top: calc(var(--spacing) * 1);
+}
+.mt-2 {
+  margin-top: calc(var(--spacing) * 2);
+}
+.mt-3 {
+  margin-top: calc(var(--spacing) * 3);
+}
+.mt-4 {
+  margin-top: calc(var(--spacing) * 4);
+}
+.mt-5 {
+  margin-top: calc(var(--spacing) * 5);
+}
+.mt-6 {
+  margin-top: calc(var(--spacing) * 6);
+}
+.mt-7 {
+  margin-top: calc(var(--spacing) * 7);
+}
+.mt-8 {
+  margin-top: calc(var(--spacing) * 8);
+}
+.mt-9 {
+  margin-top: calc(var(--spacing) * 9);
+}
+.mt-\[7px\] {
+  margin-top: 7px;
+}
+.ml-2 {
+  margin-left: calc(var(--spacing) * 2);
+}
+.ml-auto {
+  margin-left: auto;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.inline-block {
+  display: inline-block;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.h-1 {
+  height: calc(var(--spacing) * 1);
+}
+.h-2\.5 {
+  height: calc(var(--spacing) * 2.5);
+}
+.h-3 {
+  height: calc(var(--spacing) * 3);
+}
+.h-3\.5 {
+  height: calc(var(--spacing) * 3.5);
+}
+.h-4 {
+  height: calc(var(--spacing) * 4);
+}
+.h-full {
+  height: 100%;
+}
+.min-h-16 {
+  min-height: calc(var(--spacing) * 16);
+}
+.w-1 {
+  width: calc(var(--spacing) * 1);
+}
+.w-2\.5 {
+  width: calc(var(--spacing) * 2.5);
+}
+.w-3 {
+  width: calc(var(--spacing) * 3);
+}
+.w-3\.5 {
+  width: calc(var(--spacing) * 3.5);
+}
+.w-4 {
+  width: calc(var(--spacing) * 4);
+}
+.w-full {
+  width: 100%;
+}
+.max-w-6xl {
+  max-width: var(--container-6xl);
+}
+.max-w-\[19ch\] {
+  max-width: 19ch;
+}
+.max-w-\[34ch\] {
+  max-width: 34ch;
+}
+.max-w-\[42ch\] {
+  max-width: 42ch;
+}
+.max-w-\[46ch\] {
+  max-width: 46ch;
+}
+.max-w-\[48ch\] {
+  max-width: 48ch;
+}
+.max-w-\[52ch\] {
+  max-width: 52ch;
+}
+.max-w-\[68ch\] {
+  max-width: 68ch;
+}
+.min-w-0 {
+  min-width: calc(var(--spacing) * 0);
+}
+.shrink-0 {
+  flex-shrink: 0;
+}
+.scroll-mt-20 {
+  scroll-margin-top: calc(var(--spacing) * 20);
+}
+.scroll-mt-24 {
+  scroll-margin-top: calc(var(--spacing) * 24);
+}
+.grid-cols-\[92px_1fr\] {
+  grid-template-columns: 92px 1fr;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-baseline {
+  align-items: baseline;
+}
+.items-center {
+  align-items: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-0\.5 {
+  gap: calc(var(--spacing) * 0.5);
+}
+.gap-1\.5 {
+  gap: calc(var(--spacing) * 1.5);
+}
+.gap-2 {
+  gap: calc(var(--spacing) * 2);
+}
+.gap-3 {
+  gap: calc(var(--spacing) * 3);
+}
+.gap-4 {
+  gap: calc(var(--spacing) * 4);
+}
+.gap-6 {
+  gap: calc(var(--spacing) * 6);
+}
+.gap-8 {
+  gap: calc(var(--spacing) * 8);
+}
+.gap-10 {
+  gap: calc(var(--spacing) * 10);
+}
+.gap-12 {
+  gap: calc(var(--spacing) * 12);
+}
+.space-y-2\.5 {
+  :where(& > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+}
+.space-y-5 {
+  :where(& > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+}
+.space-y-6 {
+  :where(& > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
+  }
+}
+.gap-x-6 {
+  column-gap: calc(var(--spacing) * 6);
+}
+.gap-x-8 {
+  column-gap: calc(var(--spacing) * 8);
+}
+.gap-y-2 {
+  row-gap: calc(var(--spacing) * 2);
+}
+.divide-y {
+  :where(& > :not(:last-child)) {
+    --tw-divide-y-reverse: 0;
+    border-bottom-style: var(--tw-border-style);
+    border-top-style: var(--tw-border-style);
+    border-top-width: calc(1px * var(--tw-divide-y-reverse));
+    border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+  }
+}
+.divide-white\/10 {
+  :where(& > :not(:last-child)) {
+    border-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+}
+.self-start {
+  align-self: flex-start;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-x-auto {
+  overflow-x: auto;
+}
+.rounded-full {
+  border-radius: calc(infinity * 1px);
+}
+.border {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+.border-t {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
+.border-t-2 {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 2px;
+}
+.border-b {
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+}
+.border-l-2 {
+  border-left-style: var(--tw-border-style);
+  border-left-width: 2px;
+}
+.border-q9 {
+  border-color: var(--color-q9);
+}
+.border-q9\/60 {
+  border-color: color-mix(in srgb, #e6257f 60%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    border-color: color-mix(in oklab, var(--color-q9) 60%, transparent);
+  }
+}
+.border-white\/10 {
+  border-color: color-mix(in srgb, #fff 10%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+  }
+}
+.border-white\/20 {
+  border-color: color-mix(in srgb, #fff 20%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    border-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+  }
+}
+.border-t-q9\/80 {
+  border-top-color: color-mix(in srgb, #e6257f 80%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    border-top-color: color-mix(in oklab, var(--color-q9) 80%, transparent);
+  }
+}
+.bg-\[\#161616\] {
+  background-color: #161616;
+}
+.bg-ink-700 {
+  background-color: var(--color-ink-700);
+}
+.bg-ink-700\/95 {
+  background-color: color-mix(in srgb, #303030 95%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-ink-700) 95%, transparent);
+  }
+}
+.bg-ink-800 {
+  background-color: var(--color-ink-800);
+}
+.bg-ink-900 {
+  background-color: var(--color-ink-900);
+}
+.bg-ink-900\/60 {
+  background-color: color-mix(in srgb, #1e1e1e 60%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-ink-900) 60%, transparent);
+  }
+}
+.bg-ink-950 {
+  background-color: var(--color-ink-950);
+}
+.bg-ink-950\/60 {
+  background-color: color-mix(in srgb, #181818 60%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-ink-950) 60%, transparent);
+  }
+}
+.bg-ink-950\/70 {
+  background-color: color-mix(in srgb, #181818 70%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-ink-950) 70%, transparent);
+  }
+}
+.bg-ink-950\/80 {
+  background-color: color-mix(in srgb, #181818 80%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-ink-950) 80%, transparent);
+  }
+}
+.bg-q9-deep {
+  background-color: var(--color-q9-deep);
+}
+.bg-q9-soft {
+  background-color: var(--color-q9-soft);
+}
+.bg-q9\/80 {
+  background-color: color-mix(in srgb, #e6257f 80%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-q9) 80%, transparent);
+  }
+}
+.bg-white\/15 {
+  background-color: color-mix(in srgb, #fff 15%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+  }
+}
+.px-3 {
+  padding-inline: calc(var(--spacing) * 3);
+}
+.px-3\.5 {
+  padding-inline: calc(var(--spacing) * 3.5);
+}
+.px-4 {
+  padding-inline: calc(var(--spacing) * 4);
+}
+.px-5 {
+  padding-inline: calc(var(--spacing) * 5);
+}
+.px-6 {
+  padding-inline: calc(var(--spacing) * 6);
+}
+.py-1\.5 {
+  padding-block: calc(var(--spacing) * 1.5);
+}
+.py-2\.5 {
+  padding-block: calc(var(--spacing) * 2.5);
+}
+.py-3 {
+  padding-block: calc(var(--spacing) * 3);
+}
+.py-3\.5 {
+  padding-block: calc(var(--spacing) * 3.5);
+}
+.py-4 {
+  padding-block: calc(var(--spacing) * 4);
+}
+.py-5 {
+  padding-block: calc(var(--spacing) * 5);
+}
+.py-6 {
+  padding-block: calc(var(--spacing) * 6);
+}
+.py-14 {
+  padding-block: calc(var(--spacing) * 14);
+}
+.py-16 {
+  padding-block: calc(var(--spacing) * 16);
+}
+.py-20 {
+  padding-block: calc(var(--spacing) * 20);
+}
+.pt-0\.5 {
+  padding-top: calc(var(--spacing) * 0.5);
+}
+.pt-1 {
+  padding-top: calc(var(--spacing) * 1);
+}
+.pt-5 {
+  padding-top: calc(var(--spacing) * 5);
+}
+.pt-6 {
+  padding-top: calc(var(--spacing) * 6);
+}
+.pt-14 {
+  padding-top: calc(var(--spacing) * 14);
+}
+.pb-16 {
+  padding-bottom: calc(var(--spacing) * 16);
+}
+.pl-4 {
+  padding-left: calc(var(--spacing) * 4);
+}
+.pl-5 {
+  padding-left: calc(var(--spacing) * 5);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+.font-sans {
+  font-family: var(--font-sans);
+}
+.text-sm {
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+.text-xs {
+  font-size: var(--text-xs);
+  line-height: var(--tw-leading, var(--text-xs--line-height));
+}
+.text-\[0\.8rem\] {
+  font-size: 0.8rem;
+}
+.text-\[0\.93rem\] {
+  font-size: 0.93rem;
+}
+.text-\[1\.02rem\] {
+  font-size: 1.02rem;
+}
+.text-\[1\.2rem\] {
+  font-size: 1.2rem;
+}
+.text-\[1\.15rem\] {
+  font-size: 1.15rem;
+}
+.text-\[2\.35rem\] {
+  font-size: 2.35rem;
+}
+.text-\[2rem\] {
+  font-size: 2rem;
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+.text-\[11\.5px\] {
+  font-size: 11.5px;
+}
+.text-\[11px\] {
+  font-size: 11px;
+}
+.text-\[12\.5px\] {
+  font-size: 12.5px;
+}
+.text-\[12px\] {
+  font-size: 12px;
+}
+.text-\[13px\] {
+  font-size: 13px;
+}
+.text-\[15px\] {
+  font-size: 15px;
+}
+.leading-\[1\.04\] {
+  --tw-leading: 1.04;
+  line-height: 1.04;
+}
+.leading-\[1\.7\] {
+  --tw-leading: 1.7;
+  line-height: 1.7;
+}
+.leading-\[1\.08\] {
+  --tw-leading: 1.08;
+  line-height: 1.08;
+}
+.leading-\[1\.8\] {
+  --tw-leading: 1.8;
+  line-height: 1.8;
+}
+.leading-\[1\.75\] {
+  --tw-leading: 1.75;
+  line-height: 1.75;
+}
+.leading-\[1\.85\] {
+  --tw-leading: 1.85;
+  line-height: 1.85;
+}
+.leading-none {
+  --tw-leading: 1;
+  line-height: 1;
+}
+.leading-relaxed {
+  --tw-leading: var(--leading-relaxed);
+  line-height: var(--leading-relaxed);
+}
+.leading-snug {
+  --tw-leading: var(--leading-snug);
+  line-height: var(--leading-snug);
+}
+.leading-tight {
+  --tw-leading: var(--leading-tight);
+  line-height: var(--leading-tight);
+}
+.font-extrabold {
+  --tw-font-weight: var(--font-weight-extrabold);
+  font-weight: var(--font-weight-extrabold);
+}
+.font-semibold {
+  --tw-font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold);
+}
+.tracking-\[0\.2em\] {
+  --tw-tracking: 0.2em;
+  letter-spacing: 0.2em;
+}
+.tracking-\[0\.12em\] {
+  --tw-tracking: 0.12em;
+  letter-spacing: 0.12em;
+}
+.tracking-\[0\.14em\] {
+  --tw-tracking: 0.14em;
+  letter-spacing: 0.14em;
+}
+.tracking-\[0\.16em\] {
+  --tw-tracking: 0.16em;
+  letter-spacing: 0.16em;
+}
+.tracking-\[0\.18em\] {
+  --tw-tracking: 0.18em;
+  letter-spacing: 0.18em;
+}
+.tracking-\[0\.22em\] {
+  --tw-tracking: 0.22em;
+  letter-spacing: 0.22em;
+}
+.tracking-tight {
+  --tw-tracking: var(--tracking-tight);
+  letter-spacing: var(--tracking-tight);
+}
+.tracking-tightest {
+  --tw-tracking: var(--tracking-tightest);
+  letter-spacing: var(--tracking-tightest);
+}
+.tracking-wide {
+  --tw-tracking: var(--tracking-wide);
+  letter-spacing: var(--tracking-wide);
+}
+.break-words {
+  overflow-wrap: break-word;
+}
+.break-all {
+  word-break: break-all;
+}
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
+.text-ok {
+  color: var(--color-ok);
+}
+.text-q9-bright {
+  color: var(--color-q9-bright);
+}
+.text-q9-soft {
+  color: var(--color-q9-soft);
+}
+.text-white {
+  color: var(--color-white);
+}
+.text-white\/30 {
+  color: color-mix(in srgb, #fff 30%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 30%, transparent);
+  }
+}
+.text-white\/35 {
+  color: color-mix(in srgb, #fff 35%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 35%, transparent);
+  }
+}
+.text-white\/45 {
+  color: color-mix(in srgb, #fff 45%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 45%, transparent);
+  }
+}
+.text-white\/50 {
+  color: color-mix(in srgb, #fff 50%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 50%, transparent);
+  }
+}
+.text-white\/55 {
+  color: color-mix(in srgb, #fff 55%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 55%, transparent);
+  }
+}
+.text-white\/60 {
+  color: color-mix(in srgb, #fff 60%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 60%, transparent);
+  }
+}
+.text-white\/65 {
+  color: color-mix(in srgb, #fff 65%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 65%, transparent);
+  }
+}
+.text-white\/70 {
+  color: color-mix(in srgb, #fff 70%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 70%, transparent);
+  }
+}
+.text-white\/75 {
+  color: color-mix(in srgb, #fff 75%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 75%, transparent);
+  }
+}
+.text-white\/80 {
+  color: color-mix(in srgb, #fff 80%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 80%, transparent);
+  }
+}
+.text-white\/85 {
+  color: color-mix(in srgb, #fff 85%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 85%, transparent);
+  }
+}
+.text-white\/90 {
+  color: color-mix(in srgb, #fff 90%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 90%, transparent);
+  }
+}
+.text-white\/95 {
+  color: color-mix(in srgb, #fff 95%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 95%, transparent);
+  }
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.underline {
+  text-decoration-line: underline;
+}
+.decoration-q9\/40 {
+  text-decoration-color: color-mix(in srgb, #e6257f 40%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    text-decoration-color: color-mix(in oklab, var(--color-q9) 40%, transparent);
+  }
+}
+.decoration-white\/20 {
+  text-decoration-color: color-mix(in srgb, #fff 20%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    text-decoration-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+  }
+}
+.underline-offset-2 {
+  text-underline-offset: 2px;
+}
+.underline-offset-4 {
+  text-underline-offset: 4px;
+}
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.shadow-\[0_30px_70px_-30px_rgba\(0\,0\,0\,0\.9\)\] {
+  --tw-shadow: 0 30px 70px -30px var(--tw-shadow-color, rgba(0,0,0,0.9));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+.backdrop-blur-sm {
+  --tw-backdrop-blur: blur(var(--blur-sm));
+  -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+}
+.transition {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, visibility, content-visibility, overlay, pointer-events;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
+.after\:absolute {
+  &::after {
+    content: var(--tw-content);
+    position: absolute;
+  }
+}
+.after\:-bottom-1\.5 {
+  &::after {
+    content: var(--tw-content);
+    bottom: calc(var(--spacing) * -1.5);
+  }
+}
+.after\:left-0 {
+  &::after {
+    content: var(--tw-content);
+    left: calc(var(--spacing) * 0);
+  }
+}
+.after\:h-px {
+  &::after {
+    content: var(--tw-content);
+    height: 1px;
+  }
+}
+.after\:w-full {
+  &::after {
+    content: var(--tw-content);
+    width: 100%;
+  }
+}
+.after\:origin-left {
+  &::after {
+    content: var(--tw-content);
+    transform-origin: left;
+  }
+}
+.after\:scale-x-0 {
+  &::after {
+    content: var(--tw-content);
+    --tw-scale-x: 0%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+}
+.after\:bg-q9 {
+  &::after {
+    content: var(--tw-content);
+    background-color: var(--color-q9);
+  }
+}
+.after\:transition-transform {
+  &::after {
+    content: var(--tw-content);
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+}
+.hover\:border-q9-soft {
+  &:hover {
+    @media (hover: hover) {
+      border-color: var(--color-q9-soft);
+    }
+  }
+}
+.hover\:border-white\/45 {
+  &:hover {
+    @media (hover: hover) {
+      border-color: color-mix(in srgb, #fff 45%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-white) 45%, transparent);
+      }
+    }
+  }
+}
+.hover\:bg-q9-deep-hover {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-q9-deep-hover);
+    }
+  }
+}
+.hover\:text-q9-light {
+  &:hover {
+    @media (hover: hover) {
+      color: var(--color-q9-light);
+    }
+  }
+}
+.hover\:text-white {
+  &:hover {
+    @media (hover: hover) {
+      color: var(--color-white);
+    }
+  }
+}
+.hover\:text-white\/70 {
+  &:hover {
+    @media (hover: hover) {
+      color: color-mix(in srgb, #fff 70%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, var(--color-white) 70%, transparent);
+      }
+    }
+  }
+}
+.hover\:after\:scale-x-100 {
+  &:hover {
+    @media (hover: hover) {
+      &::after {
+        content: var(--tw-content);
+        --tw-scale-x: 100%;
+        scale: var(--tw-scale-x) var(--tw-scale-y);
+      }
+    }
+  }
+}
+.sm\:inline {
+  @media (width >= 40rem) {
+    display: inline;
+  }
+}
+.sm\:flex-row {
+  @media (width >= 40rem) {
+    flex-direction: row;
+  }
+}
+.sm\:items-center {
+  @media (width >= 40rem) {
+    align-items: center;
+  }
+}
+.sm\:justify-between {
+  @media (width >= 40rem) {
+    justify-content: space-between;
+  }
+}
+.sm\:px-6 {
+  @media (width >= 40rem) {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+}
+.sm\:px-8 {
+  @media (width >= 40rem) {
+    padding-inline: calc(var(--spacing) * 8);
+  }
+}
+.sm\:py-8 {
+  @media (width >= 40rem) {
+    padding-block: calc(var(--spacing) * 8);
+  }
+}
+.sm\:py-24 {
+  @media (width >= 40rem) {
+    padding-block: calc(var(--spacing) * 24);
+  }
+}
+.sm\:pt-20 {
+  @media (width >= 40rem) {
+    padding-top: calc(var(--spacing) * 20);
+  }
+}
+.sm\:pb-20 {
+  @media (width >= 40rem) {
+    padding-bottom: calc(var(--spacing) * 20);
+  }
+}
+.sm\:text-\[1\.08rem\] {
+  @media (width >= 40rem) {
+    font-size: 1.08rem;
+  }
+}
+.sm\:text-\[2\.35rem\] {
+  @media (width >= 40rem) {
+    font-size: 2.35rem;
+  }
+}
+.sm\:text-\[3\.1rem\] {
+  @media (width >= 40rem) {
+    font-size: 3.1rem;
+  }
+}
+.sm\:text-\[12\.5px\] {
+  @media (width >= 40rem) {
+    font-size: 12.5px;
+  }
+}
+.sm\:text-\[14px\] {
+  @media (width >= 40rem) {
+    font-size: 14px;
+  }
+}
+.md\:col-span-3 {
+  @media (width >= 48rem) {
+    grid-column: span 3 / span 3;
+  }
+}
+.md\:col-span-4 {
+  @media (width >= 48rem) {
+    grid-column: span 4 / span 4;
+  }
+}
+.md\:col-span-5 {
+  @media (width >= 48rem) {
+    grid-column: span 5 / span 5;
+  }
+}
+.md\:grid-cols-12 {
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+.lg\:order-0 {
+  @media (width >= 64rem) {
+    order: 0;
+  }
+}
+.lg\:col-span-4 {
+  @media (width >= 64rem) {
+    grid-column: span 4 / span 4;
+  }
+}
+.lg\:col-span-5 {
+  @media (width >= 64rem) {
+    grid-column: span 5 / span 5;
+  }
+}
+.lg\:col-span-6 {
+  @media (width >= 64rem) {
+    grid-column: span 6 / span 6;
+  }
+}
+.lg\:col-span-7 {
+  @media (width >= 64rem) {
+    grid-column: span 7 / span 7;
+  }
+}
+.lg\:col-span-8 {
+  @media (width >= 64rem) {
+    grid-column: span 8 / span 8;
+  }
+}
+.lg\:w-auto {
+  @media (width >= 64rem) {
+    width: auto;
+  }
+}
+.lg\:grid-cols-12 {
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+.lg\:flex-nowrap {
+  @media (width >= 64rem) {
+    flex-wrap: nowrap;
+  }
+}
+.lg\:gap-14 {
+  @media (width >= 64rem) {
+    gap: calc(var(--spacing) * 14);
+  }
+}
+.lg\:py-0 {
+  @media (width >= 64rem) {
+    padding-block: calc(var(--spacing) * 0);
+  }
+}
+.lg\:pt-24 {
+  @media (width >= 64rem) {
+    padding-top: calc(var(--spacing) * 24);
+  }
+}
+.lg\:pb-24 {
+  @media (width >= 64rem) {
+    padding-bottom: calc(var(--spacing) * 24);
+  }
+}
+.lg\:text-\[3\.55rem\] {
+  @media (width >= 64rem) {
+    font-size: 3.55rem;
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-content {
+  syntax: "*";
+  initial-value: "";
+  inherits: false;
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-divide-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-content: "";
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
+    }
+  }
+}
+</style>
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #262626;
+      color: #f2f2f2;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: #e6257f;
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 2px solid #ff6fae;
+      outline-offset: 3px;
+    }
+
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #3d3d3d #1e1e1e;
+    }
+
+    /* Retícula de rombos inspirada en la textura de quad9.net */
+    .pattern-hero {
+      background-color: #2b2b2b;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z' fill='none' stroke='%23ffffff' stroke-opacity='.06'/%3E%3Cpath d='M0 0L56 56M56 0L0 56' stroke='%23ffffff' stroke-opacity='.028'/%3E%3C/svg%3E");
+      background-size: 56px 56px;
+    }
+
+    .pattern-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(1100px 480px at 18% -10%, rgba(255, 255, 255, 0.055), transparent 62%),
+        linear-gradient(180deg, rgba(38, 38, 38, 0) 52%, #262626 100%);
+    }
+
+    .caret {
+      display: inline-block;
+      width: 0.55ch;
+      height: 1.05em;
+      margin-left: 3px;
+      vertical-align: -0.15em;
+      background: #e6257f;
+      animation: caret-blink 1.1s steps(1, end) infinite;
+    }
+
+    @keyframes caret-blink {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0; }
+    }
+
+    kbd {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      line-height: 1.4;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 1px 5px;
+      border-radius: 2px;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: var(--d, 0ms);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .caret {
+        animation: none;
+        opacity: 0.8;
+      }
+    }
+  
+:root { color-scheme:dark; }
+body { margin:0; }
+[hidden] {display:none!important}
+html {scroll-padding-top: 7rem;}
+[data-reveal] {opacity:1;transform:none;}
+[data-reveal].will-reveal:not(.is-visible) {opacity:0;transform:translateY(12px)}
+main, section, header {min-width:0}
+.command-text, code {overflow-wrap:anywhere;}
+.skip-link {position:fixed;top:.5rem;left:.5rem;z-index:100;padding:.7rem 1rem;background:#fff;color:#161616;transform:translateY(-150%);}
+.skip-link:focus{transform:none}
+.caution {border-left:2px solid #e6257f;background:#291e25;padding:1rem 1.15rem;font-size:.82rem;line-height:1.6;color:#e0cfd8;}
+.caution strong {color:#ffd4e7;display:block;margin-bottom:.3rem;}
+.caution a,.disclosure a {color:#ff9ac8;text-decoration:underline;text-underline-offset:3px;}
+.code-panel {min-width:0;border:1px solid #484248;background:#171517;}
+.code-bar {display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.65rem .9rem;background:#302a2f;border-bottom:1px solid #484248;font: .68rem ui-monospace,Consolas,monospace;color:#e1d4dc;}
+.code-bar button,.action-link {border:1px solid #65515d;padding:.42rem .7rem;color:#ffe5f1;font-weight:600;background:#3c2734;cursor:pointer;}
+.code-bar button:hover,.action-link:hover {background:#66304e;border-color:#f29abf;}
+.code-panel pre {white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;padding:.95rem;font: .78rem/1.7 ui-monospace,Consolas,monospace;color:#f4eef2;}
+.disclosure {border-top:1px solid #484248;padding:.9rem 0;color:#e4dae0;font-size:.9rem;}
+.disclosure summary {cursor:pointer;font-weight:650;color:#fff;padding:.2rem 0;}
+.disclosure p {margin-top:.65rem;line-height:1.7;color:#cfc4ca;}
+.copy-toast {position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:100;max-width:calc(100% - 2rem);width:max-content;background:#f2e7ee;color:#241620;padding:.8rem 1.15rem;border:1px solid #f29abf;box-shadow:0 6px 24px #0006;font-size:.86rem;}
+button[data-copied=true] {background:#1b5131!important;color:#fff!important;}
+#motionToggle {cursor:pointer;}
+@media (max-width:1023px){header nav{flex-wrap:wrap;gap:.45rem 1.15rem;white-space:normal;overflow:visible;} header > div{padding-top:.6rem;}}
+@media (max-width:420px){header nav{gap:1rem;} .code-bar button{min-height:36px;} }
+@media(prefers-reduced-motion:reduce){[data-reveal].will-reveal:not(.is-visible){opacity:1;transform:none;} *{scroll-behavior:auto!important;}}
+</style>
+</head>
+<body class="bg-ink-800 font-sans antialiased">
+<noscript>
+<style>
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+    </style>
+<style>button[data-copy]{display:none!important}</style><p class="mx-auto max-w-6xl px-5 py-3 text-sm">JavaScript está desactivado. Puedes seleccionar y copiar los comandos manualmente.</p></noscript>
+<!-- ── Cabecera fija ───────────────────────────────────────────── -->
+<a class="skip-link" href="#contenido">Saltar al contenido</a><header class="sticky top-0 z-50 border-b border-white/10 bg-ink-700/95 backdrop-blur-sm">
+<div class="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 sm:px-8 lg:flex-nowrap">
+<a class="flex items-baseline gap-0.5 text-[1.2rem] font-extrabold tracking-tight text-white" href="#top">
+        putMeOn<span class="text-q9-bright">Quad9</span>
+</a>
+<nav aria-label="Navegación principal" class="flex items-center gap-6 overflow-x-auto whitespace-nowrap py-3 lg:py-0 order-3 w-full lg:order-0 lg:w-auto">
+<a class="relative text-[0.93rem] font-semibold text-white/75 transition hover:text-white after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-q9 after:transition-transform hover:after:scale-x-100" href="#instalacion">Instalación</a>
+<a class="relative text-[0.93rem] font-semibold text-white/75 transition hover:text-white after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-q9 after:transition-transform hover:after:scale-x-100" href="#detalles">Bajo el capó</a>
+<a class="relative text-[0.93rem] font-semibold text-white/75 transition hover:text-white after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-q9 after:transition-transform hover:after:scale-x-100" href="#privacidad">Privacidad</a>
+<a class="relative text-[0.93rem] font-semibold text-white/75 transition hover:text-white after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-q9 after:transition-transform hover:after:scale-x-100" href="#seguridad">Seguridad</a>
+<a class="text-sm font-semibold text-white/75 hover:text-white" href="#verificacion">Verificación</a></nav>
+<a aria-label="Repositorio en GitHub" class="inline-flex items-center gap-2 border border-white/20 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/80 transition hover:border-q9-soft hover:text-white" href="https://github.com/cosmord/putMeOnQuad9" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="h-4 w-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+</svg>
+<span class="hidden sm:inline">Repositorio</span>
+</a>
+</div>
+</header>
+<!-- ── Franja de direcciones IP ────────────────────────────────── -->
+<div class="border-b border-white/10 bg-ink-900/60">
+<div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-5 py-3 font-mono text-[12px] sm:px-8 sm:text-[12.5px]">
+<div class="flex items-center gap-3">
+<span class="text-[10px] uppercase tracking-[0.2em] text-q9-soft">IPv4</span>
+<span class="text-white/90">9.9.9.11</span>
+<span class="text-white/50">149.112.112.11</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[10px] uppercase tracking-[0.2em] text-q9-soft">IPv6</span>
+<span class="text-white/90">2620:fe::11</span>
+<span class="text-white/50">2620:fe::fe:11</span>
+</div>
+<a class="ml-auto inline-flex items-center gap-1.5 text-[11px] text-q9-soft transition hover:text-q9-light" href="#detalles">
+        Más opciones
+        <svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path>
+</svg>
+</a>
+</div>
+</div>
+<!-- ── Hero ────────────────────────────────────────────────────── -->
+<main id="contenido"><section class="pattern-hero relative isolate overflow-hidden">
+<canvas aria-hidden="true" class="pointer-events-none absolute inset-0 z-[1] h-full w-full" id="particles"></canvas>
+<div class="relative z-10 mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-12 lg:gap-14 lg:pb-24 lg:pt-24">
+<div class="lg:col-span-7">
+<p class="font-mono text-[11px] uppercase tracking-[0.22em] text-q9-soft" data-reveal="">
+          cosmord / putMeOnQuad9 — install.ps1
+        </p>
+<h1 class="mt-5 max-w-[19ch] text-[2.35rem] font-extrabold leading-[1.04] tracking-tightest sm:text-[3.1rem] lg:text-[3.55rem]" data-reveal="" style="--d:70ms">
+          Tu DNS, bajo tu control.
+        </h1>
+<p class="mt-6 max-w-[52ch] text-[1.02rem] leading-[1.7] text-white/65 sm:text-[1.08rem]" data-reveal="" style="--d:140ms">Configura Quad9 Secure + ECS con DNS over HTTPS en Windows. Un pequeño script abierto, sin servicio residente ni instalador. Cifrado y filtrado de dominios maliciosos desde el cliente DNS del sistema.</p>
+<div class="mt-8 flex flex-wrap items-center gap-3" data-reveal="" style="--d:210ms">
+<a class="inline-flex items-center gap-2 bg-q9-deep px-5 py-3 text-sm font-semibold text-white transition hover:bg-q9-deep-hover" href="#instalacion">
+            Ir al comando
+            <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 4v15"></path><path d="M6 13l6 6 6-6"></path>
+</svg>
+</a>
+<a class="inline-flex items-center gap-2 border border-white/20 px-5 py-3 text-sm font-semibold text-white/85 transition hover:border-white/45 hover:text-white" href="https://github.com/cosmord/putMeOnQuad9" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="h-4 w-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+</svg>
+            Ver el repositorio
+          </a>
+</div>
+<p class="mt-6 font-mono text-[11px] tracking-wide text-white/45" data-reveal="" style="--d:280ms">
+          Windows 11 · Windows PowerShell 5.1 · Licencia MIT
+        </p>
+</div>
+<aside class="self-start border border-white/10 border-t-2 border-t-q9/80 bg-ink-950/80 lg:col-span-5 min-w-0" data-reveal="" style="--d:180ms">
+<dl class="divide-y divide-white/10">
+<div class="flex flex-col px-6 py-6">
+<dd class="order-1 text-[2.35rem] font-extrabold leading-none tracking-tight text-white">443</dd>
+<dt class="order-2 mt-2 text-[0.8rem] leading-snug text-q9-soft">Puerto TCP de DNS over HTTPS</dt>
+</div>
+<div class="flex flex-col px-6 py-6">
+<dd class="order-1 text-[2.35rem] font-extrabold leading-none tracking-tight text-white">4</dd>
+<dt class="order-2 mt-2 text-[0.8rem] leading-snug text-q9-soft">Direcciones de resolución · IPv4 + IPv6</dt>
+</div>
+<div class="flex flex-col px-6 py-6">
+<dd class="order-1 text-[2.35rem] font-extrabold leading-none tracking-tight text-white">0</dd>
+<dt class="order-2 mt-2 text-[0.8rem] leading-snug text-q9-soft">Servicios residentes añadidos por el script</dt>
+</div>
+</dl>
+<p class="border-t border-white/10 px-6 py-3 font-mono text-[10px] leading-relaxed text-white/45">
+          Especificaciones del servicio ·
+          <a class="underline decoration-white/20 underline-offset-2 transition hover:text-white/70" href="https://quad9.net/es/" rel="noopener noreferrer" target="_blank">quad9.net</a>
+</p>
+<div class="border-t border-white/10 px-6 py-3"><button aria-pressed="false" class="text-xs text-white/70 hover:text-white" hidden="" id="motionToggle" type="button">Pausar animación</button></div></aside>
+</div>
+</section><section class="scroll-mt-20 border-t border-white/10 bg-ink-800" id="instalacion">
+<div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-12 lg:gap-14">
+<div class="lg:col-span-5" data-reveal="">
+<p class="font-mono text-[11px] uppercase tracking-[0.22em] text-q9-soft">01 — Instalación</p>
+<h2 class="mt-4 text-[2rem] font-extrabold leading-[1.08] tracking-tight sm:text-[2.35rem]">
+          Un comando. Tú decides cuándo ejecutarlo.
+        </h2>
+<p class="mt-5 max-w-[46ch] text-[15px] leading-[1.75] text-white/60">Abre Windows PowerShell como administrador. Revisa primero el código publicado en GitHub: el comando corto descarga y ejecuta la versión actual de la rama main con privilegios elevados.</p>
+<ol class="mt-9 space-y-6">
+<li class="flex gap-4">
+<span class="mt-0.5 font-mono text-[11px] text-q9-soft">01</span>
+<div>
+<h3 class="text-[15px] font-semibold text-white/95">Abre PowerShell como administrador</h3>
+<p class="mt-1 max-w-[42ch] text-sm leading-relaxed text-white/55">
+                Pulsa <kbd>Win</kbd> + <kbd>X</kbd> y elige
+                <span class="text-white/80">Terminal (Administrador)</span> o
+                <span class="text-white/80">Windows PowerShell (Administrador)</span>.
+                La barra de título debe indicar «Administrador».
+              </p>
+</div>
+</li>
+<li class="flex gap-4 border-t border-white/10 pt-6">
+<span class="mt-0.5 font-mono text-[11px] text-q9-soft">02</span>
+<div>
+<h3 class="text-[15px] font-semibold text-white/95">Pega el comando y pulsa Enter</h3>
+<p class="mt-1 max-w-[42ch] text-sm leading-relaxed text-white/55">
+                Descarga <span class="font-mono text-[12.5px] text-white/75">install.ps1</span> desde
+                <span class="font-mono text-[12.5px] text-white/75">raw.githubusercontent.com</span> y lo ejecuta
+                en memoria. La rama main puede cambiar sin previo aviso.
+              </p>
+</div>
+</li>
+<li class="flex gap-4 border-t border-white/10 pt-6">
+<span class="mt-0.5 font-mono text-[11px] text-q9-soft">03</span>
+<div>
+<h3 class="text-[15px] font-semibold text-white/95">El script hace el resto</h3>
+<p class="mt-1 max-w-[42ch] text-sm leading-relaxed text-white/55">
+                Comprueba la elevación, recorre los adaptadores físicos activos, aplica Quad9 y
+                muestra el resultado por consola.
+              </p>
+</div>
+</li>
+</ol>
+<p class="mt-8 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+          Windows 11 · Windows PowerShell 5.1 · sin dependencias adicionales
+        </p>
+</div>
+<div class="lg:col-span-7" data-reveal="" style="--d:120ms">
+<!-- Terminal -->
+<div class="border border-white/10 bg-[#161616] shadow-[0_30px_70px_-30px_rgba(0,0,0,0.9)]">
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-ink-700 px-4 py-2.5">
+<div class="flex items-center gap-2">
+<span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+<span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+<span class="h-2.5 w-2.5 rounded-full bg-q9/80"></span>
+<span class="ml-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+                Windows PowerShell — Administrador
+              </span>
+</div>
+<button aria-label="Copiar el comando de instalación" class="inline-flex items-center gap-2 bg-q9-deep px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-q9-deep-hover   c o p y - m a i n" data-copy="mainCmd" id="copyMain" type="button">
+<svg aria-hidden="true" class="h-3.5 w-3.5" data-copy-icon="" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+<rect height="11" rx="1" width="11" x="9" y="9"></rect>
+<path d="M5 15V5a1 1 0 0 1 1-1h10"></path>
+</svg>
+<svg aria-hidden="true" class="hidden h-3.5 w-3.5" data-check-icon="" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 12.5l5 5L20 6.5"></path>
+</svg>
+<span data-copy-text="">Copiar</span>
+</button>
+</div>
+<pre class="overflow-x-auto whitespace-pre-wrap break-words px-4 py-6 font-mono text-[13px] leading-[1.85] text-white/95 sm:px-6 sm:py-8 sm:text-[14px]"><span class="text-white/30">PS C:\WINDOWS\system32&gt; </span><span class="command-text" id="mainCmd" tabindex="0">irm https://raw.githubusercontent.com/cosmord/putMeOnQuad9/main/install.ps1 | iex</span><span aria-hidden="true" class="caret"></span></pre>
+</div><div class="mt-4 caution"><strong>Antes de ejecutar</strong><p>El comando corto ejecuta código remoto con privilegios de administrador. Revisa <a href="https://github.com/cosmord/putMeOnQuad9/blob/main/install.ps1" rel="noopener noreferrer" target="_blank">install.ps1</a> y conserva los DNS anteriores. No lo uses sin autorización en redes gestionadas: podrías perder acceso a servicios internos. No hay copia de seguridad automática.</p></div>
+<p class="mt-4 text-xs leading-relaxed text-white/45">
+          El script se niega a continuar si la ventana no está elevada. Puedes revisarlo antes en
+          <a class="font-mono text-[11.5px] text-q9-soft underline decoration-q9/40 underline-offset-4 transition hover:text-q9-light" href="https://github.com/cosmord/putMeOnQuad9/blob/main/install.ps1" rel="noopener noreferrer" target="_blank">
+            install.ps1
+          </a>.
+        </p>
+<!-- Fallback pequeño: política de ejecución -->
+<div class="mt-7 border-t border-white/10 pt-5">
+<p class="font-mono text-[11px] uppercase tracking-[0.14em] text-q9-soft">Alternativa · revisión local</p>
+<p class="mt-2 text-sm leading-relaxed text-white/65">Si prefieres revisar el archivo antes de ejecutarlo, descárgalo y ábrelo en el Bloc de notas. No ejecutes el segundo paso hasta haber revisado su contenido.</p>
+<div class="code-panel mt-3"><div class="code-bar"><span>1 / Descargar y revisar</span><button data-copy="downloadCmd" type="button">Copiar</button></div><pre><code id="downloadCmd">$p = Join-Path $env:TEMP ('putMeOnQuad9-' + [guid]::NewGuid().ToString() + '.ps1'); Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/cosmord/putMeOnQuad9/main/install.ps1' -OutFile $p -ErrorAction Stop; notepad $p</code></pre></div>
+<div class="code-panel mt-3"><div class="code-bar"><span>2 / Ejecutar archivo revisado</span><button data-copy="localCmd" type="button">Copiar</button></div><pre><code id="localCmd">&amp; $p</code></pre></div>
+<details class="mt-3 disclosure"><summary>Si una política de ejecución impide abrir el archivo</summary><p>Solo para un equipo personal y un archivo que ya hayas revisado. La política de proceso termina al cerrar PowerShell; no evita políticas de grupo ni soluciona errores de conexión.</p><div class="code-panel mt-3"><div class="code-bar"><span>PowerShell · sesión actual</span><button data-copy="fallbackCmd" type="button">Copiar</button></div><pre><code id="fallbackCmd">Set-ExecutionPolicy Bypass -Scope Process -Force; &amp; $p</code></pre></div></details>
+<p class="mt-3 text-xs leading-relaxed text-white/60">Ejecuta ambos pasos en la misma ventana elevada. No uses este método para eludir restricciones de una organización.</p></div>
+</div>
+</div>
+</section><section class="scroll-mt-20 border-t border-white/10 bg-ink-800" id="detalles">
+<div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-12 lg:gap-14">
+<div class="lg:col-span-6" data-reveal="">
+<p class="font-mono text-[11px] uppercase tracking-[0.22em] text-q9-soft">02 — Bajo el capó</p>
+<h2 class="mt-4 text-[2rem] font-extrabold leading-[1.08] tracking-tight sm:text-[2.35rem]">
+          Qué toca exactamente
+        </h2>
+<p class="mt-5 max-w-[48ch] text-[15px] leading-[1.75] text-white/60">
+          Sin magia ni dependencias: unas cuantas llamadas a los cmdlets de red de Windows y
+          comprobaciones antes de escribir nada.
+        </p>
+<ol class="mt-8 border-t border-white/10">
+<li class="flex gap-4 border-b border-white/10 py-4">
+<span class="pt-1 font-mono text-[11px] text-q9-soft">01</span>
+<div>
+<h3 class="text-[15px] font-semibold text-white/95">Privilegios primero</h3>
+<p class="mt-1 text-sm leading-relaxed text-white/55">
+                Comprueba que la sesión sea de administrador y aborta con un mensaje claro si no lo es.
+                La comprobación se realiza antes de modificar la red; un error posterior podría dejar cambios parciales.
+              </p>
+</div>
+</li>
+<li class="flex gap-4 border-b border-white/10 py-4">
+<span class="pt-1 font-mono text-[11px] text-q9-soft">02</span>
+<div>
+<h3 class="text-[15px] font-semibold text-white/95">Adaptadores físicos</h3>
+<p class="mt-1 text-sm leading-relaxed text-white/55">
+                Selecciona interfaces físicas activas con puerta de enlace predeterminada. No configura directamente adaptadores virtuales ni VPN.
+              </p>
+</div>
+</li>
+<li class="flex gap-4 border-b border-white/10 py-4">
+<span class="pt-1 font-mono text-[11px] text-q9-soft">03</span>
+<div>
+<h3 class="text-[15px] font-semibold text-white/95">DNS + DoH</h3>
+<p class="mt-1 text-sm leading-relaxed text-white/55">
+                Fija los resolutores IPv4 e IPv6 del perfil .11 y registra la plantilla DoH de Quad9
+                en el registro de resolutores DoH de Windows; activa AutoUpgrade y deshabilita el fallback sin cifrar.
+              </p>
+</div>
+</li>
+<li class="flex gap-4 py-4">
+<span class="pt-1 font-mono text-[11px] text-q9-soft">04</span>
+<div>
+<h3 class="text-[15px] font-semibold text-white/95">Cierre</h3>
+<p class="mt-1 text-sm leading-relaxed text-white/55">
+                Vacía la caché, muestra los servidores y comprueba el protocolo efectivo y DNSSEC. Un aviso de prueba fallida no restaura automáticamente la configuración.
+              </p>
+</div>
+</li>
+</ol>
+<p class="mt-5 text-[13px] leading-relaxed text-white/45">
+          Si hay una VPN activa o un cliente que gestione el DNS de la interfaz, ese cliente puede
+          sobrescribir el ajuste mientras esté conectado.
+        </p>
+</div>
+<div class="lg:col-span-6" data-reveal="" style="--d:120ms">
+<div class="border border-white/10 bg-ink-950/70">
+<div class="flex items-center justify-between border-b border-white/10 px-5 py-3">
+<p class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">Valores que aplica</p>
+<span class="font-mono text-[10px] text-q9-soft">Secure + ECS</span>
+</div>
+<dl class="divide-y divide-white/10">
+<div class="grid grid-cols-[92px_1fr] gap-4 px-5 py-3.5">
+<dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/45">IPv4</dt>
+<dd class="break-all font-mono text-[12.5px] text-white/85">9.9.9.11 · 149.112.112.11</dd>
+</div>
+<div class="grid grid-cols-[92px_1fr] gap-4 px-5 py-3.5">
+<dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/45">IPv6</dt>
+<dd class="break-all font-mono text-[12.5px] text-white/85">2620:fe::11 · 2620:fe::fe:11</dd>
+</div>
+<div class="grid grid-cols-[92px_1fr] gap-4 px-5 py-3.5">
+<dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/45">DoH</dt>
+<dd class="break-all font-mono text-[12.5px] text-white/85">https://dns11.quad9.net/dns-query</dd>
+</div>
+<div class="grid grid-cols-[92px_1fr] gap-4 px-5 py-3.5">
+<dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/45">Perfil</dt>
+<dd class="font-mono text-[12.5px] text-white/85">Quad9 Secure + ECS (.11)</dd>
+</div>
+<div class="grid grid-cols-[92px_1fr] gap-4 px-5 py-3.5">
+<dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/45">Reversión</dt>
+<dd class="text-[12.5px] leading-relaxed text-white/75">Restablecer DNS automáticos (no recupera valores manuales anteriores).</dd>
+</div>
+</dl>
+</div>
+<a class="mt-5 inline-block text-sm font-semibold text-q9-soft underline underline-offset-4" href="#verificacion">Ver comandos de diagnóstico y restauración</a>
+</div>
+</div>
+</section><section class="scroll-mt-24 border-t border-white/10 bg-ink-900" id="verificacion"><div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+<div class="grid gap-8 lg:grid-cols-12"><div class="lg:col-span-4"><p class="font-mono text-[11px] uppercase tracking-[0.22em] text-q9-soft">03 — Verificación</p><h2 class="mt-4 text-[2rem] font-extrabold leading-tight tracking-tight sm:text-[2.35rem]">No confíes a ciegas. Compruébalo.</h2><p class="mt-4 text-sm leading-relaxed text-white/65">La página no puede inspeccionar la configuración DNS de Windows. Ejecuta las pruebas localmente y revisa sus resultados.</p><div class="mt-6 border-l-2 border-q9 pl-4 text-sm text-white/70"><strong class="text-white">Resultado esperado: <code class="text-ok">doh</code></strong><p class="mt-2">Confirma el protocolo de esa consulta, no el de todas las aplicaciones.</p></div></div><div class="lg:col-span-8">
+<div class="code-panel"><div class="code-bar"><span>Diagnóstico · sin cambiar servidores</span><button data-copy="verifyCmd" type="button">Copiar</button></div><pre><code id="verifyCmd">Get-DnsClientServerAddress
+Get-DnsClientDohServerAddress
+Clear-DnsClientCache
+Resolve-DnsName -Type TXT proto.on.quad9.net. -DnsOnly
+Resolve-DnsName dnssec-failed.org -DnsOnly</code></pre></div>
+<p class="mt-3 text-sm text-white/65">Para DNSSEC, un error de servidor en <code>dnssec-failed.org</code> es compatible con validación activa. Un timeout no es una prueba concluyente.</p>
+<div class="mt-5 flex flex-wrap gap-3"><a class="action-link" href="https://on.quad9.net/" rel="noopener noreferrer" target="_blank">Comprobar Quad9 ↗</a><a class="action-link" href="https://www.dnsleaktest.com/" rel="noopener noreferrer" target="_blank">DNS Leak Test ↗</a></div>
+<div class="mt-8 border-t border-white/10 pt-6"><h3 class="font-semibold text-white">Restaurar DNS automáticos</h3><p class="mt-2 text-sm leading-relaxed text-white/65">En PowerShell como administrador, identifica el adaptador y escribe su nombre exacto cuando se solicite. Esto vuelve a los DNS asignados por la red; no restaura los DNS manuales originales ni elimina perfiles DoH registrados.</p><div class="code-panel mt-3"><div class="code-bar"><span>Restauración · adaptador elegido</span><button data-copy="resetCmd" type="button">Copiar</button></div><pre><code id="resetCmd">Get-NetAdapter -Physical | Format-Table Name, Status
+$adapter = Read-Host 'Nombre exacto del adaptador'
+$nic = Get-NetAdapter -Physical | Where-Object { $_.Name -eq $adapter }
+if (-not $nic) { throw 'Adaptador no encontrado' }
+Set-DnsClientServerAddress -InterfaceIndex $nic.ifIndex -ResetServerAddresses -ErrorAction Stop
+Clear-DnsClientCache</code></pre></div></div>
+</div></div></div></section><section class="scroll-mt-20 border-t border-white/10 bg-ink-800" id="privacidad">
+<div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-12 lg:gap-14">
+<div class="lg:col-span-4" data-reveal="">
+<p class="font-mono text-[11px] uppercase tracking-[0.22em] text-q9-soft">04 — Privacidad de datos</p>
+<h2 class="mt-4 text-[2rem] font-extrabold leading-[1.08] tracking-tight sm:text-[2.35rem]">
+          Lo que no pasa por nosotros.
+        </h2>
+</div>
+<div class="lg:col-span-8" data-reveal="" style="--d:100ms">
+<div class="max-w-[68ch] space-y-5 text-[15px] leading-[1.8] text-white/65">
+<p>
+            No hay backend propio, cuentas, cookies de aplicación ni analítica en esta página. La web no carga fuentes, bibliotecas ni scripts de terceros. Al descargar el script o abrir enlaces externos, el proveedor correspondiente puede recibir metadatos de conexión.
+          </p>
+<p>
+            Las consultas que respeten el cliente DNS de Windows y la configuración aplicada viajan mediante DoH a Quad9 cuando el cifrado está operativo. La Fundación Quad9, con sede en Zúrich, declara que no
+            registra tu dirección IP en sus resolutores y diseñó la plataforma para cumplir con el
+            RGPD desde 2017.
+          </p>
+</div>
+<div class="mt-8 max-w-[68ch] border-l-2 border-q9/60 pl-5">
+<p class="font-mono text-[10px] uppercase tracking-[0.18em] text-q9-soft">Nota sobre ECS</p>
+<p class="mt-2 text-sm leading-[1.75] text-white/55">
+            El perfil .11 (Secure + ECS) envía una parte truncada de tu subred
+            (<span class="font-mono text-[12px]">EDNS Client Subnet</span>) a los servidores autoritativos
+            para que las CDN elijan una réplica cercana. Si prefieres no compartir ni eso, puedes configurar manualmente el perfil
+            <span class="font-mono text-[12px] text-white/75">9.9.9.9 / 149.112.112.112</span>
+            (Secure sin ECS) siguiendo la documentación oficial. El comando de esta página configura el perfil .11; ECS no añade protección contra malware.
+          </p>
+</div>
+<p class="mt-6 text-sm">
+<a class="inline-flex items-center gap-1.5 text-q9-soft underline decoration-q9/40 underline-offset-4 transition hover:text-q9-light" href="https://quad9.net/privacy/policy/" rel="noopener noreferrer" target="_blank">
+            Política de privacidad de Quad9
+            <svg aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M7 17L17 7"></path><path d="M17 7H9"></path><path d="M17 7v8"></path>
+</svg>
+</a>
+</p>
+</div>
+</div>
+</section><section class="scroll-mt-20 border-t border-white/10 bg-ink-800" id="seguridad">
+<div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-12 lg:gap-14">
+<div class="lg:col-span-4" data-reveal="">
+<p class="font-mono text-[11px] uppercase tracking-[0.22em] text-q9-soft">05 — Seguridad</p>
+<h2 class="mt-4 text-[2rem] font-extrabold leading-[1.08] tracking-tight sm:text-[2.35rem]">
+          El bloqueo ocurre antes de la conexión.
+        </h2>
+</div>
+<div class="lg:col-span-8" data-reveal="" style="--d:100ms">
+<div class="max-w-[68ch] space-y-5 text-[15px] leading-[1.8] text-white/65">
+<p>
+            Quad9 Secure contrasta cada dominio con fuentes de inteligencia de amenazas
+            y responde <span class="font-mono text-[13px] text-white/80">NXDOMAIN</span> cuando lo asocia
+            a malware, phishing, spyware o redes de bots. El filtro actúa en la resolución: cuando el
+            navegador intenta abrir la conexión, el nombre malicioso ya no tiene dirección.
+          </p>
+<p>
+            DNS over HTTPS añade la otra capa: cifra las consultas entre tu equipo y el resolutor, reduciendo la exposición y manipulación en tránsito. No oculta los demás metadatos de conexión. Una VPN, políticas corporativas o un navegador con DNS propio pueden cambiar el resolvedor efectivo.
+          </p>
+</div>
+<div class="mt-9 max-w-[68ch] border border-white/10 bg-ink-950/60">
+<p class="border-b border-white/10 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">
+            Lo que este script no hace
+          </p>
+<ul class="divide-y divide-white/10">
+<li class="flex gap-3 px-5 py-3.5 text-sm leading-relaxed text-white/60">
+<span class="mt-[7px] h-1 w-1 shrink-0 bg-q9-soft"></span>
+<span>No es un antivirus ni inspecciona el contenido de tu tráfico.</span>
+</li>
+<li class="flex gap-3 px-5 py-3.5 text-sm leading-relaxed text-white/60">
+<span class="mt-[7px] h-1 w-1 shrink-0 bg-q9-soft"></span>
+<span>No oculta tu IP ni cifra todo el tráfico de Internet; DoH cifra las consultas DNS.</span>
+</li>
+<li class="flex gap-3 px-5 py-3.5 text-sm leading-relaxed text-white/60">
+<span class="mt-[7px] h-1 w-1 shrink-0 bg-q9-soft"></span>
+<span>No es un bloqueador de anuncios: Quad9 Secure prioriza amenazas, no publicidad.</span>
+</li>
+<li class="flex gap-3 px-5 py-3.5 text-sm leading-relaxed text-white/60">
+<span class="mt-[7px] h-1 w-1 shrink-0 bg-q9-soft"></span>
+<span>No cambia el DNS de tu router ni de otros equipos de la red.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section><section class="scroll-mt-24 border-t border-white/10 bg-ink-800" id="faq"><div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24"><div class="grid gap-8 lg:grid-cols-12"><div class="lg:col-span-4"><p class="font-mono text-[11px] uppercase tracking-[0.22em] text-q9-soft">06 — Preguntas frecuentes</p><h2 class="mt-4 text-[2rem] font-extrabold leading-tight tracking-tight">Lo que debes saber.</h2></div><div class="lg:col-span-8">
+<details class="disclosure"><summary>¿Es compatible con mi Windows?</summary><p>Está pensado para Windows 11 con los cmdlets nativos de DoH disponibles, incluido Windows 11 IoT Enterprise LTSC 2024. El script comprueba la presencia del cmdlet de alta de perfiles. No se anuncia soporte general para Windows 10.</p></details>
+<details class="disclosure"><summary>Windows devuelve doh, pero el navegador muestra NO</summary><p>El navegador puede utilizar otro proveedor. Si quieres centralizar la resolución en Windows, desactiva su DNS seguro independiente y reinicia el navegador. Firefox: Ajustes → Privacidad y seguridad → DNS sobre HTTPS. Edge: Configuración → Privacidad, búsqueda y servicios → Seguridad. Comprueba de nuevo en on.quad9.net. Un test puede mostrar el nombre del operador de infraestructura, no necesariamente Quad9.</p></details>
+<details class="disclosure"><summary>¿Por qué Secure + ECS y no Secure?</summary><p>El perfil .11 ayuda a los CDN a elegir servidores cercanos al compartir parte de la subred con servidores autoritativos compatibles. El .9 ofrece el mismo filtrado sin ECS y suele preferirse por privacidad. <a href="https://docs.quad9.net/es/servicios/" rel="noopener noreferrer" target="_blank">Consulta los perfiles oficiales</a>.</p></details>
+<details class="disclosure"><summary>¿Qué ocurre si DoH falla o cambio de red?</summary><p>El script desactiva el fallback sin cifrar de los perfiles configurados. Si Quad9 no es accesible, la resolución puede fallar. Los cambios se aplican a los adaptadores seleccionados, no al router. En redes con portal cautivo, DNS interno o sin IPv6 operativo, puede ser necesario adaptar o restaurar la configuración.</p></details>
+<details class="disclosure"><summary>¿Es una herramienta oficial de Quad9?</summary><p>No. Es un proyecto independiente de cosmord distribuido bajo licencia MIT. Quad9 opera su servicio DNS; este proyecto solo automatiza su configuración.</p></details>
+</div></div></div></section></main>
+<!-- ── 01 · Instalación ────────────────────────────────────────── -->
+
+<!-- ── 02 · Bajo el capó ───────────────────────────────────────── -->
+
+<!-- ── 03 · Privacidad ─────────────────────────────────────────── -->
+
+<!-- ── 04 · Seguridad ──────────────────────────────────────────── -->
+
+<!-- ── Pie ─────────────────────────────────────────────────────── -->
+<footer class="border-t border-white/10 bg-ink-950">
+<div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-12">
+<div class="md:col-span-5">
+<p class="text-[1.15rem] font-extrabold tracking-tight text-white">
+          putMeOn<span class="text-q9-bright">Quad9</span>
+</p>
+<p class="mt-3 max-w-[34ch] text-sm leading-relaxed text-white/50">
+          Script comunitario para dejar un equipo Windows resolviendo por Quad9 Secure + ECS con
+          DNS over HTTPS.
+        </p>
+<p class="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
+          Un archivo · Sin dependencias adicionales · MIT
+        </p>
+</div>
+<div class="md:col-span-3">
+<p class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">Repositorio</p>
+<ul class="mt-4 space-y-2.5 text-sm">
+<li>
+<a class="text-white/70 transition hover:text-white" href="https://github.com/cosmord/putMeOnQuad9" rel="noopener noreferrer" target="_blank">cosmord/putMeOnQuad9</a>
+</li>
+<li>
+<a class="text-white/70 transition hover:text-white" href="https://github.com/cosmord/putMeOnQuad9/blob/main/install.ps1" rel="noopener noreferrer" target="_blank">install.ps1</a>
+</li>
+<li>
+<a class="text-white/70 transition hover:text-white" href="https://github.com/cosmord/putMeOnQuad9/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">Licencia MIT</a>
+</li>
+<li>
+<a class="text-white/70 transition hover:text-white" href="https://github.com/cosmord/putMeOnQuad9/issues" rel="noopener noreferrer" target="_blank">Incidencias</a>
+</li>
+</ul>
+</div>
+<div class="md:col-span-4">
+<p class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">Aviso</p>
+<p class="mt-4 text-sm leading-relaxed text-white/50">
+          Proyecto independiente, sin afiliación con la Fundación Quad9. «Quad9» se usa aquí solo
+          para nombrar el servicio que configura el script. La estética está inspirada en
+          <a class="text-q9-soft underline decoration-q9/40 underline-offset-4 transition hover:text-q9-light" href="https://quad9.net/es/" rel="noopener noreferrer" target="_blank">quad9.net</a>.
+        </p>
+</div>
+</div>
+<div class="border-t border-white/10">
+<div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/35 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+<span>putMeOnQuad9 · MIT</span>
+<span>Windows 11 · Windows PowerShell 5.1</span>
+</div>
+</div>
+</footer>
+<!-- ── Región aria-live para copias ────────────────────────────── -->
+<div aria-atomic="true" aria-live="polite" class="copy-toast" hidden="" id="live" role="status"></div>
+<script>(function () { 'use strict';
+const live = document.getElementById('live');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let toastTimer;
+function announce(message) { live.hidden = false; live.textContent = message; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{live.hidden=true;},4200); }
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(text); return true; } catch (_) {} }
+  let ta; const previous=document.activeElement;
+  try { ta=document.createElement('textarea'); ta.value=text; ta.readOnly=true; Object.assign(ta.style,{position:'fixed',left:'0',top:'0',opacity:'0'}); document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,ta.value.length); return document.execCommand('copy'); }
+  catch (_) {return false;} finally {if(ta) ta.remove(); if(previous && previous.focus) previous.focus({preventScroll:true});}
+}
+for (const btn of document.querySelectorAll('button[data-copy]')) {
+ const source=document.getElementById(btn.dataset.copy); if(!source) {btn.disabled=true;continue;}
+ const label=btn.querySelector('[data-copy-text]')||btn; const original=label.textContent; let timer;
+ btn.addEventListener('click',async()=>{
+   const ok=await copyText(source.textContent.trim()); clearTimeout(timer);
+   if(ok){label.textContent='Copiado';btn.dataset.copied='true';announce('Comando copiado al portapapeles.');}
+   else {const sel=window.getSelection(); if(sel){const range=document.createRange();range.selectNodeContents(source);sel.removeAllRanges();sel.addRange(range);} label.textContent='Seleccionado';announce('No se pudo copiar. Pulsa Ctrl+C o copia manualmente el texto seleccionado.');}
+   timer=setTimeout(()=>{label.textContent=original;delete btn.dataset.copied;},2200);
+ });
+}
+// Content is visible even if JavaScript fails; only off-screen blocks animate.
+if(!reduceMotion.matches && 'IntersectionObserver' in window){
+ const io=new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}},{threshold:0.01});
+ for(const el of document.querySelectorAll('[data-reveal]')) if(el.getBoundingClientRect().top>window.innerHeight+40){el.classList.add('will-reveal');io.observe(el);}
+}
+      /* ── Partículas del hero ──────────────────────────────────── */
+      const canvas = document.getElementById('particles');
+      const hero = canvas ? canvas.closest('.pattern-hero') : null;
+
+      if (canvas && hero && canvas.getContext && canvas.getContext("2d")) {
+        const ctx = canvas.getContext('2d');
+        const LINK_DIST = 128;
+        const PINK = '230, 37, 127';
+        const WHITE = '255, 255, 255';
+
+        let cssW = 1;
+        let cssH = 1;
+        let dpr = 1;
+        let nodes = [];
+        let rafId = null;
+        let inView = true, userPaused = false, lastFrame = 0;
+        const toggle = document.getElementById("motionToggle");
+
+        const pointer = { x: 0, y: 0, active: false };
+
+        function randomBetween(min, max) {
+          return min + Math.random() * (max - min);
+        }
+
+        function buildNodes() {
+          const area = Math.max(1, cssW * cssH);
+          const count = Math.max(22, Math.min(64, Math.round(area / 24000)));
+          nodes = [];
+
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = randomBetween(0.04, 0.16);
+
+            nodes.push({
+              x: Math.random() * cssW,
+              y: Math.random() * cssH,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              r: randomBetween(0.6, 1.7),
+              pink: Math.random() < 0.22
+            });
+          }
+        }
+
+        function resizeCanvas() {
+          const rect = hero.getBoundingClientRect();
+          cssW = Math.max(1, rect.width);
+          cssH = Math.max(1, rect.height);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          canvas.width = Math.round(cssW * dpr);
+          canvas.height = Math.round(cssH * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          buildNodes();
+          draw();
+        }
+
+        function updateNodes() {
+          const forceRadius = 150;
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (pointer.active) {
+              const dx = n.x - pointer.x;
+              const dy = n.y - pointer.y;
+              const distSq = dx * dx + dy * dy;
+
+              if (distSq > 1 && distSq < forceRadius * forceRadius) {
+                const dist = Math.sqrt(distSq);
+                const push = (1 - dist / forceRadius) * 0.32;
+                n.x += (dx / dist) * push;
+                n.y += (dy / dist) * push;
+              }
+            }
+
+            const pad = 24;
+            if (n.x < -pad) n.x = cssW + pad;
+            else if (n.x > cssW + pad) n.x = -pad;
+
+            if (n.y < -pad) n.y = cssH + pad;
+            else if (n.y > cssH + pad) n.y = -pad;
+          }
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, cssW, cssH);
+
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const distSq = dx * dx + dy * dy;
+
+              if (distSq < LINK_DIST * LINK_DIST) {
+                const alpha = (1 - Math.sqrt(distSq) / LINK_DIST) * 0.09;
+                ctx.strokeStyle = 'rgba(' + WHITE + ', ' + alpha.toFixed(3) + ')';
+                ctx.lineWidth = 0.6;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            ctx.beginPath();
+            ctx.fillStyle = n.pink
+              ? 'rgba(' + PINK + ', 0.55)'
+              : 'rgba(' + WHITE + ', 0.3)';
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        function loop(now) {
+          if (now - lastFrame >= 32) { updateNodes(); draw(); lastFrame = now; }
+          rafId = window.requestAnimationFrame(loop);
+        }
+
+        function start() {
+          if (rafId === null && !reduceMotion.matches && !userPaused && inView && !document.hidden) {
+            rafId = window.requestAnimationFrame(loop);
+          }
+        }
+
+        function stop() {
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+
+        function handleMotionPreference() {
+          if (reduceMotion.matches || userPaused || !inView || document.hidden) {
+            stop();
+            draw();
+          } else {
+            start();
+          }
+        }
+
+        hero.addEventListener('pointermove', function (event) {
+          if (event.pointerType === 'touch') return;
+
+          const rect = hero.getBoundingClientRect();
+          pointer.x = event.clientX - rect.left;
+          pointer.y = event.clientY - rect.top;
+          pointer.active = true;
+        });
+
+        hero.addEventListener('pointerleave', function () {
+          pointer.active = false;
+        });
+
+        hero.addEventListener('pointercancel', function () {
+          pointer.active = false;
+        });
+
+        if ('ResizeObserver' in window) {
+          let resizeQueued = false;
+
+          const ro = new ResizeObserver(function () {
+            if (resizeQueued) return;
+            resizeQueued = true;
+
+            window.requestAnimationFrame(function () {
+              resizeQueued = false;
+              resizeCanvas();
+            });
+          });
+
+          ro.observe(hero);
+        } else {
+          window.addEventListener('resize', resizeCanvas);
+        }
+
+        if (typeof reduceMotion.addEventListener === 'function') {
+          reduceMotion.addEventListener('change', handleMotionPreference);
+        } else if (typeof reduceMotion.addListener === 'function') {
+          reduceMotion.addListener(handleMotionPreference);
+        }
+
+        if (toggle) {
+          toggle.hidden = false;
+          function syncToggle() { toggle.textContent = userPaused ? 'Reanudar animación' : 'Pausar animación'; toggle.setAttribute('aria-pressed', String(userPaused)); toggle.disabled = reduceMotion.matches; }
+          toggle.addEventListener('click', () => { userPaused = !userPaused; syncToggle(); handleMotionPreference(); });
+          if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncToggle);
+          syncToggle();
+        }
+        document.addEventListener('visibilitychange', handleMotionPreference);
+        if ('IntersectionObserver' in window) new IntersectionObserver(entries => { inView = entries[0].isIntersecting; handleMotionPreference(); }).observe(hero);
+        resizeCanvas();
+
+        if (reduceMotion.matches) {
+          draw();
+        } else {
+          start();
+        }
+      }
+
+})();</script>
+</body>
+</html>
