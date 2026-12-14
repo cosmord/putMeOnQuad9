@@ -16,15 +16,17 @@ concurrency:
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
-    runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -32,6 +34,7 @@ jobs:
       - name: Prepare website
         run: |
           mkdir -p _site
+          test -f putMeOnQuad9.html
           cp putMeOnQuad9.html _site/index.html
           touch _site/.nojekyll
 
